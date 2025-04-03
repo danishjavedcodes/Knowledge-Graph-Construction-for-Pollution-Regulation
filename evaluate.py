@@ -8,6 +8,8 @@ from transformers import RobertaTokenizer
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+import utils.transport
+import utils.session
 def load_model(model_path, num_entity_types, num_relation_types, device):
     model = KGBertModel(num_entity_types, num_relation_types).to(device)
     model.load_state_dict(torch.load(model_path))
